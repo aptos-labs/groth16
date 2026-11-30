@@ -16,17 +16,23 @@ on:
         type: string
         default: 'releases'
 
+permissions:
+  contents: write
+  pull-requests: write
+
 jobs:
   make-release-pr:
     runs-on: ubuntu-latest
     steps:
       - name: Install cargo-release
-        uses: taiki-e/install-action@v1
+        uses: taiki-e/install-action@9a29ce630c67077a359246f3e4f84941e05f28b5 # v1
         with:
           tool: cargo-release
 
-      - uses: actions/checkout@v3
-      - uses: cargo-bins/release-pr@v2
+      - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
+        with:
+          persist-credentials: false
+      - uses: cargo-bins/release-pr@0c019c0e5a6b9f722578d231d43ba900cacc5ffa # v2
         with:
           pr-template-file: .github/release-pr-template.ejs
           github-token: ${{ secrets.GITHUB_TOKEN }}
