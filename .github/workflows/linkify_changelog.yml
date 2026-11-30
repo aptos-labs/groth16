@@ -3,6 +3,9 @@ name: Linkify Changelog
 on:
   workflow_dispatch
 
+permissions:
+  contents: write
+
 jobs:
   linkify:
     runs-on: ubuntu-latest
